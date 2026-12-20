@@ -206,18 +206,18 @@ resource "aws_lb_listener_rule" "whoami_production" {
   listener_arn = aws_lb_listener.whoami.arn
   priority     = 100
 
-action {
-    type             = "forward"
+  action {
+    type = "forward"
 
     forward {
 
       target_group {
-        arn = aws_lb_target_group.whoami_blue.arn
+        arn    = aws_lb_target_group.whoami_blue.arn
         weight = 0
       }
 
       target_group {
-        arn = aws_lb_target_group.whoami_green.arn
+        arn    = aws_lb_target_group.whoami_green.arn
         weight = 100
       }
     }
@@ -235,17 +235,17 @@ resource "aws_lb_listener_rule" "whoami_test" {
   listener_arn = aws_lb_listener.whoami.arn
   priority     = 10
   action {
-    type             = "forward"
+    type = "forward"
 
     forward {
 
       target_group {
-        arn = aws_lb_target_group.whoami_blue.arn
+        arn    = aws_lb_target_group.whoami_blue.arn
         weight = 0
       }
 
       target_group {
-        arn = aws_lb_target_group.whoami_green.arn
+        arn    = aws_lb_target_group.whoami_green.arn
         weight = 100
       }
     }
@@ -280,9 +280,9 @@ resource "aws_ecs_service" "whoami" {
     bake_time_in_minutes = 5
 
     lifecycle_hook {
-      hook_target_arn = aws_lambda_function.deployment_verification.arn
+      hook_target_arn  = aws_lambda_function.deployment_verification.arn
       lifecycle_stages = ["POST_TEST_TRAFFIC_SHIFT"]
-      role_arn = aws_iam_role.ecs_invoke_lambda.arn
+      role_arn         = aws_iam_role.ecs_invoke_lambda.arn
     }
   }
 
